@@ -9,5 +9,5 @@ export const initSocket = async () => {
     };
     
     // This is React calling our Node.js server! ☎️
-    return io('http://localhost:5000', options); 
+    return io('https://sync-speed.onrender.com', options); 
 };
