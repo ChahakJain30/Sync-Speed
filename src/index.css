@@ -5,6 +5,10 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  
+  /* LIGHT MODE SETTINGS ☀️ */
+  background: #f8f9fa;  /* Light Gray background (aankhon ke liye soft) */
+  min-height: 100vh;
 }
 
 code {

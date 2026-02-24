@@ -1,38 +1,228 @@
-.App {
+/* GLOBAL SETTINGS */
+* {
+  box-sizing: border-box;
+}
+
+/* HOME PAGE LAYOUT */
+.homePageWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  height: 100vh;
+}
+
+.formWrapper {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); 
+  border: 1px solid #e0e0e0;
+}
+
+footer {
+  position: fixed;
+  bottom: 10px;
   text-align: center;
+  width: 100%;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+footer a {
+  color: #000000; 
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+footer a:hover {
+  color: #a81e1e; /* Darker Red on hover */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* INPUTS & BUTTONS */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.mainLabel {
+  margin-bottom: 20px;
+  margin-top: 0;
+  font-weight: bold;
+}
+
+.inputBox {
+  padding: 10px;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid #ccc;
+  margin-bottom: 14px;
+  background: #f8f9fa;
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.btn {
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.joinBtn {
+  background: #d62828; /* 🔴 YOUR BRAND RED */
+  width: 100px;
+  margin-left: auto;
+  color: #ffffff; /* ⚪ WHITE TEXT */
+}
+
+.joinBtn:hover {
+  background: #a81e1e; /* Darker Red when you mouse over */
+}
+
+/* NEW ROOM LINK */
+.createInfo {
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+.createNewBtn {
+  color: #000000; 
+  text-decoration: none;
+  border-bottom: 1px solid #000000;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.createNewBtn:hover {
+  color: #a81e1e;
+  border-color: #a81e1e;
+}
+/* ========================================= */
+/* EDITOR PAGE STYLES (DAY 3)                */
+/* ========================================= */
+
+.mainWrap {
+  display: flex;
+  height: 100vh;
+}
+
+/* THE SIDEBAR */
+.aside {
+  background: #ffffff; /* White background to match your theme */
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e0e0e0; /* A soft line to separate sidebar from editor */
+}
+
+.asideInner {
+  flex: 1; /* Pushes the buttons to the bottom */
+  padding: 16px;
+}
+
+.logo {
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.logoImage {
+  height: 60px;
+}
+
+.clientsList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.client {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* THE EDITOR AREA */
+.editorWrap {
+  flex: 1; /* Takes up all the remaining space on the right */
+  background: #f8f9fa; /* Light gray background */
+  padding: 20px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* SIDEBAR BUTTONS */
+.aside .btn {
+  margin-left: 16px;
+  margin-right: 16px;
+  margin-bottom: 15px;
+}
+
+.copyBtn {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000; /* Black border to match your brand */
+}
+
+.copyBtn:hover {
+  background: #f0f0f0;
+}
+
+.leaveBtn {
+  background: #d62828; /* Your Brand Red */
+  color: #ffffff;
+  margin-bottom: 20px !important;
+}
+
+.leaveBtn:hover {
+  background: #a81e1e;
+}
+
+/* ========================================= */
+/* CUSTOM RED & BLACK CODE THEME             */
+/* ========================================= */
+
+/* 1. Make strings (usually green) pure BLACK */
+.CodeMirror span.cm-string,
+.CodeMirror span.cm-string-2 { 
+    color: #000000 !important; 
+}
+
+/* 2. Make keywords (usually blue) your brand BLACK */
+.CodeMirror span.cm-keyword,
+.CodeMirror span.cm-def,
+.CodeMirror span.cm-variable,
+.CodeMirror span.cm-property,
+.CodeMirror span.cm-builtin { 
+    color: #000000 !important; 
+    font-weight: bold; 
+}
+
+/* 3. Make sure regular text and brackets stay RED */
+.CodeMirror {
+    color: #d62828 !important;
+}
+
+/* 4. Make the typing cursor black so you can see it */
+.CodeMirror-cursor {
+    border-left: 2px solid #000000 !important;
+}
+
+.CodeMirror {
+    min-height: calc(100vh - 20px);
+    font-size: 20px;
+    line-height: 1.6;
+    padding-top: 20px;
+}
+
+.CodeMirror span, 
+.CodeMirror span[class^="cm-"], 
+.CodeMirror-line {
+    color: white !important;
 }
